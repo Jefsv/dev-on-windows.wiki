@@ -9,17 +9,20 @@ Download msys2-x86_64-latest.exe and run it. If your development machine is 32-b
 
 In the MSYS2 shell, execute the following. Hint: if you right click the title bar, go to Options -> Keys and tick "Ctrl+Shift+letter shortcuts" you can use Ctrl+Shift+V to paste in the MSYS shell.
 
-pacman -Syuu
+`pacman -Syuu`
+
 Close the MSYS2 shell once you're asked to. There are now 3 MSYS subsystems installed: MSYS2, MinGW32 and MinGW64. They can respectively be launched from C:\dev\msys64\msys2.exe, C:\dev\msys64\mingw32.exe and C:\dev\msys64\mingw64.exe. If the installer created any shortcuts to open shells for these subsystems, you can update them to these locations to get pretty icons. Each subsystem provides an environment to build Windows applications. The MSYS2 environment is for building POSIX compliant software on Windows using an emulation layer. The MinGW32/64 subsystems are for building native Windows applications using a linux toolchain (gcc, bash, etc), targetting respectively 32 and 64 bit Windows. We will install our PATH such that these tools can be called from regular cmd.exe as well, and we need only use the MinGW subsystem to install/update MSYS2 packages or if our build setup requires a *nix shell. Hint: after starting up MSYS2, the prompt will say which version you launched.
 
 Reopen MSYS2 (doesn't matter which version, since we're merely installing packages). Repeatedly run the following command until it says there are no further updates. You might have to restart your shell again.
 
 `pacman -Syuu`
+
 Now that MSYS2 is fully up-to-date we will install GCC and common build tools. When you are queried to select packages and confirm the installation just press enter:
 
 `pacman -S --needed base-devel mingw-w64-i686-toolchain mingw-w64-x86_64-toolchain \`
                     `git subversion mercurial \`
                     `mingw-w64-i686-cmake mingw-w64-x86_64-cmake`
+
 Add C:\dev\msys64\mingw64\bin and C:\dev\msys64\mingw32\bin, in that order, to your PATH. Note that MSYS2 also puts a lot of other tools in this directory, most notably Python. So put these entries below any other tools you might have installed in your PATH.
 
 Done. Now you can use gcc, g++, etc to get your 64-bit targeting compiler from your regular command line. To make 32-bit binaries, use i686-w64-mingw32-g++ and co.
@@ -34,6 +37,7 @@ First and foremost I suggest checking the package manager of MSYS2. It has a lot
     `Free peer-reviewed portable C++ source libraries (mingw-w64)`
 `mingw64/mingw-w64-x86_64-boost 1.60.0-2`
     `Free peer-reviewed portable C++ source libraries (mingw-w64)`
+
 If the package name starts with mingw, it's a library. Install it using pacman -Sy package_name, e.g.:
 
 `$ pacman -Sy mingw-w64-i686-boost mingw-w64-x86_64-boost`
@@ -56,6 +60,7 @@ If the package name starts with mingw, it's a library. Install it using pacman -
 `(2/2) checking available disk space`
 `(1/2) installing mingw-w64-i686-boost`
 `(2/2) installing mingw-w64-x86_64-boost`
+
 Sadly there is no wildcard, but you can use pacman -Sy `pacman -Ssq boost` to install everything returned by a search.
 
 If your library is not in the package manager you must compile it yourself. As an example, we'll try and build the 64-bit zlib library (this is an excercise - zlib is installed already by default):
@@ -67,6 +72,7 @@ Download and unpack zlib:
 `wget http://zlib.net/zlib-1.2.8.tar.gz`
 `tar xf zlib-1.2.8.tar.gz`
 `cd zlib-1.2.8`
+
 Configure, compile and install:
 
 `make -f win32/Makefile.gcc install BINARY_PATH=/mingw64/bin \`
